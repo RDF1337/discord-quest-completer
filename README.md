@@ -24,15 +24,15 @@ Old JavaScript snippets pasted into DevTools (`Ctrl + Shift + I`) sent spoofed h
 ### Features
 
 * **Zero Dependencies:** Fully portable standalone `.exe` — no Python, .NET SDK, or PowerShell script execution rights required.
-* **Stream & Play Support:** Generates an authentic, centered GUI game window with taskbar presence that can be streamed directly into voice channels.
-* **Discord IPC & Steam Integration:** Dispatches native `SET_ACTIVITY` Rich Presence payloads and writes Steam library manifests (`appmanifest_<id>.acf`) for games cataloged on Steam.
-* **Intelligent EXE Resolution:** Automatically infers franchise paths (e.g., predicting `fc27.exe` from prior *EA Sports FC* releases), filters runtime wrappers (`javaw.exe`, `python.exe`), and synthesizes clean fallback binaries.
-* **Token-Based Fuzzy Search:** Fast search matching ordered keywords (e.g., typing `ea fc 27` instantly resolves `EA Sports FC 27`).
-* **1-Hour API Cache:** Caches Discord's ~24,000 detectable titles locally, making subsequent launches instantaneous.
-* **Rich Dashboard:** Interactive terminal UI featuring real-time progress, PID monitoring, and API badges.
+* **Stream & Play Support:** Generates a clean, Discord dark-themed, centered GUI game window with taskbar presence that can be streamed directly into voice channels.
+* **Safe Discord IPC & Steam Integration:** Dispatches native `SET_ACTIVITY` Rich Presence payloads (with pipe timeouts and error validation) and safely writes temporary Steam library manifests (`appmanifest_<id>.acf`) without touching already-installed Steam games.
+* **Intelligent EXE Resolution:** Automatically infers franchise paths (e.g., predicting `fc27.exe` from prior *EA Sports FC* releases), filters runtime wrappers (`javaw.exe`, `python.exe`, `cmd.exe`) and non-launchable binaries (`.dll`, `.jar`), prioritizes main `.exe` targets over beta/PTR/server entries, and synthesizes clean fallback binaries.
+* **Token-Based Fuzzy Search:** Fast search matching ordered keywords and punctuation-normalized titles (e.g., `ea fc 27` → `EA Sports FC 27`, `Counter Strike 2` → `Counter-Strike 2`), prioritizing entries with verified Windows executables.
+* **1-Hour API Cache with Offline Fallback:** Atomically caches Discord's ~25,000+ detectable titles locally for instant launches and automatically falls back to cached data if the API is unreachable.
+* **Rich Dashboard & Discord Detection:** Interactive terminal UI featuring real-time progress, PID monitoring, live Discord client detection, and API/Steam badges.
 * **Dynamic Window Title:** Displays the remaining time directly in the taskbar / terminal tab title.
 * **Auto-Termination & Grace Buffer:** Automatically shuts down the dummy process and cleans up temporary files after 15 minutes and 15 seconds (including a latency buffer).
-* **Process Tree Cleanup:** Multi-stage termination prevents orphan background processes and file lock errors (`[WinError 32]`).
+* **Safe Process & Session Cleanup:** Path-scoped process termination and Windows console close handlers (`CTRL_CLOSE_EVENT`) prevent orphan background processes, file lock errors (`[WinError 32]`), or leftover Steam/temp files.
 
 ---
 
@@ -92,6 +92,15 @@ DiscordQuestCompleter.exe "AION 2" --exe AION2.exe
 
 :: List matching games without launching
 DiscordQuestCompleter.exe --list "EA Sports"
+
+:: Disable Steam directory integration or Discord IPC
+DiscordQuestCompleter.exe "Apex Legends" --no-steam --no-ipc
+
+:: Exit immediately without pressing Enter (for scripts/shortcuts)
+DiscordQuestCompleter.exe "Apex Legends" --no-pause
+
+:: Print version
+DiscordQuestCompleter.exe --version
 ```
 
 ---
